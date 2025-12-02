@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <title>Wearify - Desain & Jahit Premium</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .carousel-item {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .carousel-item.active {
+            display: flex;
+            opacity: 1;
+        }
+        .nav-blur {
+            background-color: rgba(7, 25, 82, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        :root {
+            --color-dark-blue: #071952;
+            --color-teal: #088395;
+            --color-cyan: #37B7C3;
+            --color-light-bg: #EBF4F6;
+        }
+    </style>
+</head>
+<body class="bg-[#EBF4F6] text-gray-800">
+
+    <div id="app" class="min-h-screen">
+        <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-[#071952] text-white">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#home" class="flex items-center" onclick="showMainPage()">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mr-3">
+                        <img src="assets/logo.png" alt="">
+                    </div>
+                    <span class="font-bold text-2xl">Wearify</span>
+                </a>
+                
+                <div id="main-nav-links" class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="hover:text-[#37B7C3] transition-colors duration-300" onclick="showMainPage()">Beranda</a>
+                    <a href="#about" class="hover:text-[#37B7C3] transition-colors duration-300" onclick="showMainPage()">Tentang</a>
+                    <a href="#promo" class="hover:text-[#37B7C3] transition-colors duration-300" onclick="showMainPage()">Promo</a>
+                    <a href="#catalog" class="hover:text-[#37B7C3] transition-colors duration-300" onclick="showMainPage()">Katalog</a>
+                    <a href="#review" class="hover:text-[#37B7C3] transition-colors duration-300" onclick="showMainPage()">Ulasan</a>
+                    <a href="#contact" class="hover:text-[#37B7C3] transition-colors duration-300" onclick="showMainPage()">Kontak</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 hover:bg-white/10 rounded-full transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="md:hidden p-2" id="mobile-menu-btn">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-[#071952]/95 border-t border-white/10">
+                <div class="container mx-auto px-6 py-4 flex flex-col gap-4">
+                    <a href="#home" class="hover:text-[#37B7C3] transition-colors" onclick="showMainPage()">Beranda</a>
+                    <a href="#about" class="hover:text-[#37B7C3] transition-colors" onclick="showMainPage()">Tentang</a>
+                    <a href="#promo" class="hover:text-[#37B7C3] transition-colors" onclick="showMainPage()">Promo</a>
+                    <a href="#catalog" class="hover:text-[#37B7C3] transition-colors" onclick="showMainPage()">Katalog</a>
+                    <a href="#review" class="hover:text-[#37B7C3] transition-colors" onclick="showMainPage()">Ulasan</a>
+                    <a href="#contact" class="hover:text-[#37B7C3] transition-colors" onclick="showMainPage()">Kontak</a>
+                </div>
+            </div>
+        </nav>
+
+        <div id="main-content">
+            <section id="home" class="pt-16">
+                <div class="relative h-[70vh] md:h-screen overflow-hidden">
+                    <div class="carousel-item active absolute inset-0 flex items-center justify-center bg-cover bg-center"
+                        style="background-image: url('assets/c1.png');">
+                        <div class="absolute inset-0 bg-black/50 pointer-events-none"></div>
+                        <div class="container mx-auto px-6 text-center text-white relative z-10">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Desain Custom, Jahit Profesional</h1>
+                            <p class="text-xl md:text-2xl mb-8 opacity-90">Wujudkan ide fashion Anda dengan Wearify</p>
+                            <a href="#catalog" class="bg-white text-[#071952] px-8 py-3 rounded-full font-semibold 
+                                    hover:bg-[#37B7C3] hover:text-white transition-all duration-300 
+                                    transform hover:scale-105">
+                                Lihat Katalog
+                            </a>
+                            <div class="w-full text-center py-2  text-white font-semibold mt-4">
+                                <h5 class="p-2 bg-red-500 rounded-full">Website ini masih dalam tahap deploy / pengembangan</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item absolute inset-0 items-center justify-center bg-cover bg-center"
+                        style="background-image: url('assets/c2.png')">
+                        <div class="absolute inset-0 bg-black/50 pointer-events-none"></div>
+                        <div class="container mx-auto px-6 text-center text-white relative z-10">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Promo Spesial Bulan Ini</h1>
+                            <p class="text-xl md:text-2xl mb-8 opacity-90">Diskon 30% untuk semua desain custom</p>
+                            <a href="#promo" class="bg-white text-[#088395] px-8 py-3 rounded-full font-semibold hover:bg-[#071952] hover:text-white transition-all duration-300 transform hover:scale-105">Lihat Promo</a>
+                            <div class="w-full text-center py-2  text-white font-semibold mt-4">
+                                <h5 class="p-2 bg-red-500 rounded-full">Website ini masih dalam tahap deploy / pengembangan</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item absolute inset-0 items-center justify-center bg-cover bg-center"
+                        style="background-image: url('assets/c3.jpeg')">
+                        <div class="absolute inset-0 bg-black/50 pointer-events-none"></div>
+                        <div class="container mx-auto px-6 text-center text-white relative z-10">
+                            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">Kualitas Terjamin, Hasil Memuaskan</h1>
+                            <p class="text-xl md:text-2xl mb-8">Jahitan rapi, bahan berkualitas, dan pelayanan terbaik.</p>
+                            <a href="#review" class="bg-[#071952] text-white px-8 py-3 rounded-full font-semibold hover:bg-[#088395] transition-all duration-300 transform hover:scale-105">Lihat Ulasan</a>
+                            <div class="w-full text-center py-2  text-white font-semibold mt-4">
+                                <h5 class="p-2 bg-red-500 rounded-full">Website ini masih dalam tahap deploy / pengembangan</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-0 right-0 flex justify-center gap-2">
+                        <button class="carousel-indicator w-3 h-3 bg-white rounded-full opacity-70 hover:opacity-100 transition-opacity" data-slide="0"></button>
+                        <button class="carousel-indicator w-3 h-3 bg-white rounded-full opacity-50 hover:opacity-100 transition-opacity" data-slide="1"></button>
+                        <button class="carousel-indicator w-3 h-3 bg-white/50 rounded-full opacity-50 hover:opacity-100 transition-opacity" data-slide="2"></button>
+                    </div>
+                </div>
+            </section>
+            <section id="about" class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col lg:flex-row items-center gap-16">
+                        <div class="lg:w-1/2">
+                            <h2 class="text-4xl font-bold mb-6 text-[#071952]">Tentang Wearify</h2>
+                            <p class="text-lg mb-6 text-gray-600 leading-relaxed">Wearify adalah platform inovatif yang menghubungkan desain fashion berkualitas tinggi dengan layanan jahit profesional. Kami percaya bahwa setiap individu memiliki gaya unik, dan itulah mengapa kami menawarkan layanan desain kustom yang disesuaikan sepenuhnya dengan preferensi Anda.</p>
+                            <p class="text-lg mb-8 text-gray-600 leading-relaxed">Dengan Wearify, Anda dapat memilih dari berbagai desain siap pakai atau menciptakan desain Anda sendiri dari awal. Tim penjahit berpengalaman kami akan mewujudkan desain tersebut menjadi pakaian berkualitas tinggi yang pas, nyaman, dan memukau.</p>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-check-circle text-2xl text-[#088395]"></i>
+                                    <span class="font-semibold">Desain Berkualitas</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-check-circle text-2xl text-[#088395]"></i>
+                                    <span class="font-semibold">Jahitan Rapi</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-check-circle text-2xl text-[#088395]"></i>
+                                    <span class="font-semibold">Bahan Terbaik</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <i class="fas fa-check-circle text-2xl text-[#088395]"></i>
+                                    <span class="font-semibold">Harga Terjangkau</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="About Wearify" class="rounded-2xl shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="promo" class="py-20 bg-[#EBF4F6]">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-4 text-[#071952]">Promo Spesial</h2>
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Dapatkan penawaran terbaik dan hemat lebih untuk setiap pembelian desain impian Anda.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="h-40 bg-gradient-to-r from-[#071952] to-[#088395] flex items-center justify-center">
+                                <i class="fas fa-percentage text-white text-5xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-[#071952]">Diskon 30%</h3>
+                                <p class="text-gray-600 mb-4">Untuk semua desain custom selama bulan ini</p>
+                                <p class="text-sm text-gray-500 mb-4">Kode: <span class="font-bold">CUSTOM30</span></p>
+                                <button onclick="alert('Kupon CUSTOM30 disalin!')" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Gunakan Promo</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="h-40 bg-gradient-to-r from-[#088395] to-[#37B7C3] flex items-center justify-center">
+                                <i class="fas fa-truck text-white text-5xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-[#071952]">Gratis Ongkir</h3>
+                                <p class="text-gray-600 mb-4">Untuk pembelian di atas Rp 500.000</p>
+                                <p class="text-sm text-gray-500 mb-4">Berlaku untuk wilayah Jabodetabek</p>
+                                <button onclick="alert('Promo gratis ongkir otomatis diterapkan!')" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Gunakan Promo</button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                            <div class="h-40 bg-gradient-to-r from-[#37B7C3] to-[#EBF4F6] flex items-center justify-center">
+                                <i class="fas fa-gift text-[#071952] text-5xl"></i>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-[#071952]">Buy 2 Get 1</h3>
+                                <p class="text-gray-600 mb-4">Belanja 2 produk, gratis 1 produk</p>
+                                <p class="text-sm text-gray-500 mb-4">Berlaku untuk produk tertentu</p>
+                                <button onclick="window.location.href='#catalog'" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Lihat Produk</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="catalog" class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-4 text-[#071952]">Katalog Produk</h2>
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Temukan desain siap pakai atau wujudkan desain impian Anda bersama kami.</p>
+                    
+                    <div class="flex justify-center mb-12">
+                        <div class="inline-flex rounded-lg border border-[#088395] overflow-hidden">
+                            <button id="ready-design-tab" class="px-8 py-3 bg-[#071952] text-white font-semibold focus:outline-none transition-colors">Desain Siap Pakai</button>
+                            <button id="custom-design-tab" class="px-8 py-3 bg-white text-[#071952] font-semibold focus:outline-none transition-colors">Desain Custom</button>
+                        </div>
+                    </div>
+                    
+                    <div id="ready-design-content" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300">
+                            <div class="h-64 bg-gray-200 overflow-hidden">
+                                <img src="assets/puba.png" alt="Kaos tanpa Lengan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-[#071952]">Kaos tanpa Lengan</h3>
+                                <p class="text-gray-600 mb-4">Pakaian santai dengan bahan katun pilihan, nyaman dipakai seharian.</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-[#088395]">Rp 80.000</span>
+                                    <div class="flex items-center text-yellow-500">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span class="ml-1 text-gray-600">(4.5)</span>
+                                    </div>
+                                </div>
+                                <button onclick="addToCart('Kaos tanpa Lengan')" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Pesan Sekarang</button>
+                            </div>
+                        </div>
+                        
+                        <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300">
+                            <div class="h-64 bg-gray-200 overflow-hidden">
+                                <img src="assets/kaos.png" alt="Kaos Gambar Kupu-kupu" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-[#071952]">Kaos Gambar Kupu-kupu</h3>
+                                <p class="text-gray-600 mb-4">Kaos santai dengan desain modern dan material berkualitas tinggi.</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-[#088395]">Rp 75.000</span>
+                                    <div class="flex items-center text-yellow-500">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span class="ml-1 text-gray-600">(5.0)</span>
+                                    </div>
+                                </div>
+                                <button onclick="addToCart('Kaos Gambar Kupu-kupu')" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Pesan Sekarang</button>
+                            </div>
+                        </div>
+                        
+                        <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300">
+                            <div class="h-64 bg-gray-200 overflow-hidden">
+                                <img src="assets/hoodie.png" alt="Hoodie Simple" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold mb-2 text-[#071952]">Hoodie Simple</h3>
+                                <p class="text-gray-600 mb-4">Hoodie dengan desain stylish, cocok untuk berbagai acara atau bepergian.</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-[#088395]">Rp 150.000</span>
+                                    <div class="flex items-center text-yellow-500">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span class="ml-1 text-gray-600">(4.0)</span>
+                                    </div>
+                                </div>
+                                <button onclick="addToCart('Hoodie Simple')" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Pesan Sekarang</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="custom-design-content" class="hidden">
+                        <div class="bg-gradient-to-r from-[#088395]/10 to-[#37B7C3]/10 rounded-2xl p-8 mb-12 border border-[#088395]/20">
+                            <h3 class="text-2xl font-bold mb-4 text-[#071952]">Buat Desain Anda Sendiri</h3>
+                            <p class="text-gray-600 mb-6">Kami siap mewujudkan desain impian Anda. Proses mudah dengan hasil maksimal.</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-3 text-[#088395]">Cara Pemesanan:</h4>
+                                    <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                                        <li>Unggah desain Anda atau jelaskan secara detail</li>
+                                        <li>Pilih bahan dan warna yang diinginkan</li>
+                                        <li>Lakukan pembayaran DP 50%</li>
+                                        <li>Tim kami akan menghubungi Anda untuk konfirmasi</li>
+                                        <li>Proses pembuatan 7-14 hari kerja</li>
+                                        <li>Pelunasan dan pengiriman</li>
+                                    </ol>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-3 text-[#088395]">Keuntungan Desain Custom:</h4>
+                                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                        <li>Desain yang unik dan personal</li>
+                                        <li>Ukuran yang pas dengan tubuh Anda</li>
+                                        <li>Pemilihan bahan sesuai preferensi</li>
+                                        <li>Konsultasi langsung dengan desainer kami</li>
+                                        <li>Hasil yang sesuai dengan ekspektasi</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-center">
+                                <button onclick="showCustomDesignPage()" class="bg-[#071952] text-white px-8 py-3 rounded-lg hover:bg-[#088395] transition-colors transform hover:scale-105">
+                                    <i class="fas fa-plus-circle mr-2"></i>Mulai Desain Custom
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300">
+                                <div class="h-64 bg-gray-200 overflow-hidden">
+                                    <img src="assets/hoodiee.png" alt="Custom Design 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2 text-[#071952]">Hoodie</h3>
+                                    <p class="text-gray-600 mb-4">Desain Hoodie kekinian sesuai dengan gaya fashion anda.</p>
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="text-2xl font-bold text-[#088395]">Mulai Rp 100.000</span>
+                                    </div>
+                                    <button onclick="showCustomDesignPage()" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Buat Desain Serupa</button>
+                                </div>
+                            </div>
+                            
+                            <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300">
+                                <div class="h-64 bg-gray-200 overflow-hidden">
+                                    <img src="assets/dresss.png" alt="Custom Design 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2 text-[#071952]">Simple Dress</h3>
+                                    <p class="text-gray-600 mb-4">Desain dress anda untuk acara formal maupun semi-formal.</p>
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="text-2xl font-bold text-[#088395]">Mulai Rp 190.000</span>
+                                    </div>
+                                    <button onclick="showCustomDesignPage()" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Buat Desain Serupa</button>
+                                </div>
+                            </div>
+                            
+                            <div class="group bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition-all duration-300">
+                                <div class="h-64 bg-gray-200 overflow-hidden">
+                                    <img src="assets/Jass.png" alt="Custom Design 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="text-xl font-bold mb-2 text-[#071952]">Jas Formal</h3>
+                                    <p class="text-gray-600 mb-4">Jas Formal yang elegan dengan desain yang menarik dan modern.</p>
+                                    <div class="flex justify-between items-center mb-4">
+                                        <span class="text-2xl font-bold text-[#088395]">Mulai Rp 300.000</span>
+                                    </div>
+                                    <button onclick="showCustomDesignPage()" class="w-full bg-[#088395] text-white py-2 rounded-lg hover:bg-[#37B7C3] transition-colors">Buat Desain Serupa</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="" class="w-full p-4 bg-[#071952] text-white rounded-xl flex justify-center items-center">Lihat Lebih Banyak</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="review" class="py-20 bg-[#EBF4F6]">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-4 text-[#071952]">Apa Kata Pelanggan Kami</h2>
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Kepuasan Anda adalah prioritas kami. Lihat apa yang mereka katakan.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b332c5ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reviewer 1" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-semibold text-[#071952]">Sarah Putri</h4>
+                                    <div class="flex text-yellow-500">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">"Sangat puas dengan hasil jahitan dari Wearify! Desain yang saya buat diwujudkan dengan sempurna, bahannya nyaman dan jahitannya rapi. Pasti akan order lagi!"</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reviewer 2" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-semibold text-[#071952]">Budi Santoso</h4>
+                                    <div class="flex text-yellow-500">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">"Pelayanan yang sangat baik dan responsif. Saya memesan jas custom untuk acara penting dan hasilnya di luar ekspektasi. Ukurannya pas dan desainnya sesuai dengan yang saya inginkan."</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition-shadow">
+                            <div class="flex items-center mb-4">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Reviewer 3" class="w-12 h-12 rounded-full mr-4">
+                                <div>
+                                    <h4 class="font-semibold text-[#071952]">Maya Indah</h4>
+                                    <div class="flex text-yellow-500">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600">"Wearify membantu saya mewujudkan desain gaun impian saya untuk acara wisuda. Prosesnya mudah dan timnya sangat membantu dalam memberikan saran. Hasilnya sempurna!"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <h2 class="text-4xl font-bold text-center mb-4 text-[#071952]">Hubungi Kami</h2>
+                    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Ada pertanyaan atau siap memulai proyek Anda? Jangan ragu untuk menghubungi kami.</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6 text-[#071952]">Kirim Pesan</h3>
+                            <form id="contact-form" class="space-y-4">
+                                <div>
+                                    <label for="name" class="block text-gray-700 mb-2">Nama Lengkap</label>
+                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label for="subject" class="block text-gray-700 mb-2">Subjek</label>
+                                    <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-gray-700 mb-2">Pesan</label>
+                                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-[#088395] text-white py-3 rounded-lg hover:bg-[#37B7C3] transition-colors font-semibold">
+                                    <i class="fas fa-paper-plane mr-2"></i>Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-6 text-[#071952]">Informasi Kontak</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt text-2xl text-[#088395] mt-1 mr-4 w-8"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-[#071952]">Alamat</h4>
+                                        <p class="text-gray-600">Jl. Fashion No. 123, Rungkut, Surabaya 62145</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-phone text-2xl text-[#088395] mt-1 mr-4 w-8"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-[#071952]">Telepon</h4>
+                                        <p class="text-gray-600">+62 21 1234 5678</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-envelope text-2xl text-[#088395] mt-1 mr-4 w-8"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-[#071952]">Email</h4>
+                                        <p class="text-gray-600">info@wearify.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-clock text-2xl text-[#088395] mt-1 mr-4 w-8"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-[#071952]">Jam Operasional</h4>
+                                        <p class="text-gray-600">Senin - Jumat: 09:00 - 18:00</p>
+                                        <p class="text-gray-600">Sabtu: 09:00 - 15:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-4 mt-8">
+                                <a href="https://wa.me/6285704487568" target="_blank" class="w-10 h-10 bg-[#088395] text-white rounded-full flex items-center justify-center hover:bg-[#37B7C3] transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://www.instagram.com" target="_blank" class="w-10 h-10 bg-[#088395] text-white rounded-full flex items-center justify-center hover:bg-[#37B7C3] transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://www.x.com" target="_blank" class="w-10 h-10 bg-[#088395] text-white rounded-full flex items-center justify-center hover:bg-[#37B7C3] transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="https://wa.me/6285704487568" target="_blank" class="w-10 h-10 bg-[#088395] text-white rounded-full flex items-center justify-center hover:bg-[#37B7C3] transition-colors">
+                                    <i class="fab fa-whatsapp text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="bg-[#071952] text-white py-12">
+                <div class="container mx-auto px-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div>
+                            <a href="#home" class="flex items-center mb-4" onclick="showMainPage()">
+                                <div class="w-10 h-10 bg-gradient-to-br from-[#088395] to-[#37B7C3] rounded-lg flex items-center justify-center mr-3">
+                                    <span class="text-white font-bold text-xl">W</span>
+                                </div>
+                                <span class="font-bold text-2xl">Wearify</span>
+                            </a>
+                            <p class="text-gray-400">Platform desain dan jahit custom untuk mewujudkan gaya fashion Anda.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-4 text-[#37B7C3]">Menu</h4>
+                            <ul class="space-y-2 text-gray-400">
+                                <li><a href="#home" class="hover:text-white transition-colors" onclick="showMainPage()">Beranda</a></li>
+                                <li><a href="#about" class="hover:text-white transition-colors" onclick="showMainPage()">Tentang</a></li>
+                                <li><a href="#promo" class="hover:text-white transition-colors" onclick="showMainPage()">Promo</a></li>
+                                <li><a href="#catalog" class="hover:text-white transition-colors" onclick="showMainPage()">Katalog</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-4 text-[#37B7C3]">Layanan</h4>
+                            <ul class="space-y-2 text-gray-400">
+                                <li><a href="#" class="hover:text-white transition-colors">Desain Custom</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Jahit Profesional</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Konsultasi Desain</a></li>
+                                <li><a href="#" class="hover:text-white transition-colors">Perbaikan Pakaian</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-4 text-[#37B7C3]">Newsletter</h4>
+                            <p class="text-gray-400 mb-4">Dapatkan informasi promo dan desain terbaru dari kami</p>
+                            <form id="newsletter-form" class="flex">
+                                <input type="email" placeholder="Email Anda" class="px-4 py-2 bg-gray-800 text-white rounded-l-lg focus:outline-none focus:bg-gray-700 flex-1">
+                                <button type="submit" class="bg-[#088395] px-4 py-2 rounded-r-lg hover:bg-[#37B7C3] transition-colors">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                        <p>&copy; 2023 Wearify. All rights reserved.</p>
+                    </div>
+                </div>
+            </footer>
+        </div> 
+        <div id="custom-design-page" class="hidden pt-16 min-h-screen bg-[#EBF4F6]">
+            <div class="container mx-auto px-6 py-12">
+                <button onclick="showMainPage()" class="mb-6 text-[#088395] hover:text-[#37B7C3] font-semibold transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>Kembali ke Katalog
+                </button>
+
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-[#071952] mb-4">Wujudkan Desain Impian Anda</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Ikuti langkah-langkah mudah di bawah ini untuk membuat pakaian custom yang unik dan sesuai dengan gaya Anda. Tim desainer kami siap membantu mewujudkannya.</p>
+                </div>
+
+                <form id="custom-design-form" class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-[#071952] mb-2">Langkah 1: Ceritakan Ide Anda</h2>
+                        <p class="text-gray-600 mb-4">Upload gambar referensi atau jelaskan desain yang Anda inginkan.</p>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Deskripsi Desain</label>
+                                <textarea name="description" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent" placeholder="Contoh: Saya ingin gaun dengan model A-line, lengan panjang, dan detail renda di bagian dada."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Upload Gambar Referensi (Opsional)</label>
+                                <input type="file" accept="image/*" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#088395] file:text-white hover:file:bg-[#37B7C3]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-[#071952] mb-2">Langkah 2: Pilih Jenis Pakaian</h2>
+                        <p class="text-gray-600 mb-4">Apa jenis pakaian yang ingin Anda buat?</p>
+                        <select name="clothing-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                            <option value="">-- Pilih Jenis Pakaian --</option>
+                            <option value="kemeja">Kemeja</option>
+                            <option value="gaun">Gaun / Dress</option>
+                            <option value="jas">Jas / Blazer</option>
+                            <option value="rok">Rok</option>
+                            <option value="celana">Celana</option>
+                            <option value="batik">Batik</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-[#071952] mb-2">Langkah 3: Pilih Bahan & Warna</h2>
+                        <p class="text-gray-600 mb-4">Pilih bahan dan warna favorit Anda untuk hasil terbaik.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Jenis Bahan</label>
+                                <select name="material" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                                    <option value="">-- Pilih Bahan --</option>
+                                    <option value="katun">Katun</option>
+                                    <option value="sutra">Sutra</option>
+                                    <option value="linen">Linen</option>
+                                    <option value="denim">Denim</option>
+                                    <option value="wol">Wol</option>
+                                    <option value="polyester">Polyester</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Warna Utama</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" name="color" value="#000000" class="h-12 w-20 border border-gray-300 rounded cursor-pointer">
+                                    <input type="text" placeholder="e.g., Hitam" class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-[#071952] mb-2">Langkah 4: Berikan Ukuran Anda</h2>
+                        <p class="text-gray-600 mb-4">Isi ukuran tubuh Anda agar pakaian hasilnya pas dan nyaman.</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-1">Lingkar Dada (cm)</label>
+                                <input type="number" name="chest" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Lingkar Pinggang (cm)</label>
+                                <input type="number" name="waist" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Lingkar Pinggul (cm)</label>
+                                <input type="number" name="hips" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Tinggi Badan (cm)</label>
+                                <input type="number" name="height" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h2 class="text-2xl font-bold text-[#071952] mb-2">Langkah 5: Catatan Tambahan</h2>
+                        <p class="text-gray-600 mb-4">Ada permintaan khusus lainnya? Beri tahu kami di sini.</p>
+                        <textarea name="notes" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#088395] focus:border-transparent" placeholder="Contoh: Saya ingin kantong di sisi kanan dan kiri."></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="bg-[#071952] text-white px-12 py-3 rounded-lg hover:bg-[#088395] transition-colors font-semibold text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Kirim Desain Saya
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div> 
+
+    <script>
+        function showCustomDesignPage() {
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('custom-design-page').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showMainPage() {
+            document.getElementById('custom-design-page').classList.add('hidden');
+            document.getElementById('main-content').classList.remove('hidden');
+        }
+        
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const carouselIndicators = document.querySelectorAll('.carousel-indicator');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            carouselItems.forEach(item => item.classList.remove('active'));
+            carouselIndicators.forEach(indicator => indicator.style.opacity = '0.5');
+            
+            carouselItems[index].classList.add('active');
+            carouselIndicators[index].style.opacity = '0.7';
+            
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselItems.length;
+            showSlide(currentSlide);
+        }
+        
+        setInterval(nextSlide, 3000);
+        
+        carouselIndicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                showSlide(index);
+            });
+        });
+        
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-blur', 'shadow-lg');
+            } else {
+                navbar.classList.remove('nav-blur', 'shadow-lg');
+            }
+        });
+        
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        const readyDesignTab = document.getElementById('ready-design-tab');
+        const customDesignTab = document.getElementById('custom-design-tab');
+        const readyDesignContent = document.getElementById('ready-design-content');
+        const customDesignContent = document.getElementById('custom-design-content');
+        
+        readyDesignTab.addEventListener('click', () => {
+            readyDesignTab.classList.add('bg-[#071952]', 'text-white');
+            readyDesignTab.classList.remove('bg-white', 'text-[#071952]');
+            customDesignTab.classList.remove('bg-[#071952]', 'text-white');
+            customDesignTab.classList.add('bg-white', 'text-[#071952]');
+            
+            readyDesignContent.classList.remove('hidden');
+            customDesignContent.classList.add('hidden');
+        });
+        
+        customDesignTab.addEventListener('click', () => {
+            customDesignTab.classList.add('bg-[#071952]', 'text-white');
+            customDesignTab.classList.remove('bg-white', 'text-[#071952]');
+            readyDesignTab.classList.remove('bg-[#071952]', 'text-white');
+            readyDesignTab.classList.add('bg-white', 'text-[#071952]');
+            
+            customDesignContent.classList.remove('hidden');
+            readyDesignContent.classList.add('hidden');
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                if (!document.getElementById('custom-design-page').classList.contains('hidden')) {
+                    showMainPage();
+                }
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navHeight = document.getElementById('navbar').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Pesan Anda telah terkirim. Kami akan segera menghubungi Anda.');
+            contactForm.reset();
+        });
+
+        const newsletterForm = document.getElementById('newsletter-form');
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih telah berlangganan newsletter kami!');
+            newsletterForm.reset();
+        });
+
+        const customDesignForm = document.getElementById('custom-design-form');
+        customDesignForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Terima kasih! Desain Anda telah kami terima. Tim kami akan menghubungi Anda dalam 1x24 jam untuk konfirmasi lebih lanjut.');
+            customDesignForm.reset();
+            showMainPage(); 
+        });
+
+        function addToCart(productName) {
+            const cartCount = document.getElementById('cart-count');
+            let count = parseInt(cartCount.innerText);
+            cartCount.innerText = count + 1;
+            alert(`Produk "${productName}" telah ditambahkan ke keranjang!`);
+        }
+    </script>
+</body>
+</html>
